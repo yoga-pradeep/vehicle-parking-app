@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Spots</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .lot-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .nav-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .spots-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .spots-table th {
+            background: #2196F3;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .spots-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .spots-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .status-available {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .status-reserved {
+            color: #f44336;
+            font-weight: 600;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .back-link a:hover {
+            background: linear-gradient(135deg, #1976D2, #2196F3);
+            transform: translateY(-2px);
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .nav-buttons {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .spots-table {
+                font-size: 14px;
+            }
+
+            .spots-table th, .spots-table td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="nav-buttons">
+                <a href="/" class="nav-btn"> Dashboard</a>
+                <a href="{{ url_for('admin.admin_dashboard') }}" class="nav-btn"> Admin</a>
+            </div>
+            <h2> Parking Spots</h2>
+            <div class="lot-info">
+                <strong>Lot:</strong> {{ lot.location_name }} | 
+                <strong>Address:</strong> {{ lot.address }} | 
+                <strong>Pin Code:</strong> {{ lot.pin_code }}
+            </div>
+        </div>
+
+        <div class="content">
+            <table class="spots-table">
+                <thead>
+                    <tr>
+                        <th>Spot Number</th>
+                        <th>Status</th>
+                        <th>Booked By</th>
+                        <th>Vehicle</th>
+                        <th>Booked At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in enriched_spots %}
+                    <tr>
+                        <td>{{ item.spot_number }}</td>
+                        <td>
+                            {% if item.status == 'A' %}
+                                <span class="status-available"> Available</span>
+                            {% elif item.status == 'R' %}
+                                <span class="status-reserved"> Reserved</span>
+                            {% else %}
+                                {{ item.status }}
+                            {% endif %}
+                        </td>
+                        <td>{{ item.username }}</td>
+                        <td>{{ item.vehicle_number }}</td>
+                        <td>{{ item.timestamp }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="no-data">No parking spots found for this lot.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="back-link">
+                <a href="{{ url_for('admin.admin_dashboard') }}">← Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

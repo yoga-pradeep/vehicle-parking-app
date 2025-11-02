@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Spot Release</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .nav-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .booking-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .booking-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .booking-info strong {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .calculate-btn:hover {
+            background: linear-gradient(135deg, #1976D2, #2196F3);
+            transform: translateY(-2px);
+        }
+
+        .release-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .release-btn:hover {
+            background: linear-gradient(135deg, #d32f2f, #f44336);
+            transform: translateY(-2px);
+        }
+
+        .price-info {
+            background: #e8f5e8;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid #4CAF50;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ffcdd2;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .nav-buttons {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="nav-buttons">
+                <a href="/" class="nav-btn"> Dashboard</a>
+                <a href="{{ url_for('user.user_dashboard', user_email=current_user.email) }}" class="nav-btn">👤 Profile</a>
+            </div>
+            <h2> Confirm Spot Release</h2>
+        </div>
+
+        <div class="content">
+            {% if vehicle_number %}
+            <div class="booking-info">
+                <p><strong> Lot:</strong> {{ lot_name }}</p>
+                <p><strong> Spot:</strong> {{ spot_number }}</p>
+                <p><strong> Vehicle Number:</strong> {{ vehicle_number }}</p>
+                <p><strong> Booked At:</strong> {{ booked_time }}</p>
+                <p><strong> Release Time:</strong> {{ release_time }}</p>
+            </div>
+            {% else %}
+            <div class="error-message">
+                <strong> ERROR:</strong> Required parking data not loaded. Check backend variables.
+            </div>
+            {% endif %}
+
+            {% if price is none %}
+           
+            <form method="POST">
+                <div class="form-group">
+                    <label for="entry_time">Enter Entry Time (HH:MM:SS):</label>
+                    <input type="text" id="entry_time" name="entry_time" required placeholder="e.g. 21:00:00">
+                </div>
+                
+                <button type="submit" name="action" value="calculate" class="calculate-btn">Calculate Price</button>
+            </form>
+            {% else %}
+           
+            <div class="price-info">
+                <h3> Total Price: ₹{{ price }}</h3>
+                <p><strong>Entry Time:</strong> {{ entry_time }}</p>
+                <p><strong>Release Time:</strong> {{ release_time.strftime('%H:%M:%S') }}</p>
+                <p><strong>Duration:</strong> {{ duration_hours }} hours</p>
+                <p><strong>Rate:</strong> ₹{{ rate_per_hour }}/hour</p>
+            </div>
+            
+            <form method="POST">
+                <input type="hidden" name="entry_time" value="{{ entry_time }}">
+                <button type="submit" name="action" value="release" class="release-btn">Release Spot</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
