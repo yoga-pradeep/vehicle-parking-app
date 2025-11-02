@@ -14,21 +14,21 @@ Project Structure:
 
 ```
 parking_app_23F3000598/
-├── app.py                 # Main Flask application
-├── create_db.py          # Database initialization script
-├── controllers/          # Route handlers
+├── app.py                                   # Main Flask application
+├── create_db.py                             # Database initialization script
+├── controllers/                             # Route handlers
 │   ├── user_controller.py
 │   └── admin_controller.py
-├── models/              # Database models
+├── models/                                  # Database models
 │   └── models.py
-├── templates/           # HTML templates
+├── templates/                               # HTML templates
 │   ├── main_dashboard.html
 │   ├── login.html
 │   ├── register.html
 │   ├── user_dashboard.html
 │   ├── admin_dashboard.html
 │   └── ... (other templates)
-└── instance/           # Database files
+└── instance/                                # Database files
     └── parking.db
 ```
 
